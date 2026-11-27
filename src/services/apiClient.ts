@@ -1,7 +1,7 @@
 import axios, { AxiosError } from 'axios';
 
 /** Backend base URL. Every backend route lives under /api, so it is appended when the env value leaves it out. */
-const RAW_API_URL = (import.meta.env.VITE_API_URL || 'http://localhost:5000').replace(/\/+$/, '');
+const RAW_API_URL = "https://api.techflixbd.com";
 export const API_URL = RAW_API_URL.endsWith('/api') ? RAW_API_URL : `${RAW_API_URL}/api`;
 
 /** Shared axios instance: attaches the admin JWT and logs out on 401. */
