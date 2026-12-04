@@ -8,22 +8,16 @@ import {
   Chip,
   FormControl,
   IconButton,
-  InputAdornment,
   InputLabel,
   MenuItem,
   Select,
   Tab,
   Tabs,
-  TextField,
   Tooltip,
   Typography,
-  useTheme,
 } from '@mui/material';
-import { DataGrid } from '@mui/x-data-grid';
 import type { GridColDef, GridPaginationModel } from '@mui/x-data-grid';
 import {
-  Search as SearchIcon,
-  Clear as ClearIcon,
   Refresh as RefreshIcon,
   ChevronRight as ChevronIcon,
   FilterAltOff as ResetIcon,
@@ -42,12 +36,11 @@ import type {
   StatusCounts,
 } from '../types/order';
 import { PageHeader } from '../components/common/PageHeader';
-import { SectionCard } from '../components/common/SectionCard';
 import { EmptyState } from '../components/common/EmptyState';
 import { DateRangeFilter } from '../components/common/DateRangeFilter';
 import { ALL_TIME, presetRange } from '../utils/dateRange';
 import type { DateRange, PresetKey } from '../utils/dateRange';
-import { dataGridSx } from '../components/common/dataGridSx';
+import { CustomDataTable } from '../components/common/CustomDataTable';
 import { OrderStatusChip, PaymentMethodBadge, PaymentStatusChip } from '../components/orders/StatusChips';
 import { useDebouncedValue } from '../hooks/useDebouncedValue';
 import {
@@ -70,7 +63,6 @@ const readRange = (params: URLSearchParams): DateRange => {
 };
 
 export const Orders: React.FC = () => {
-  const theme = useTheme();
   const navigate = useNavigate();
   const [params, setParams] = useSearchParams();
 
@@ -285,179 +277,146 @@ export const Orders: React.FC = () => {
         </Box>
       )}
 
-      <SectionCard noPadding>
-        <Tabs
-          value={status}
-          onChange={(_, v) => update({ status: v === 'ALL' ? null : v })}
-          variant="scrollable"
-          scrollButtons="auto"
-          sx={{ px: 1.5, borderBottom: 1, borderColor: 'divider' }}
-        >
-          {STATUS_TABS.map((s) => (
-            <Tab
-              key={s}
-              value={s}
-              sx={{ textTransform: 'none', fontWeight: 600, minHeight: 52 }}
-              label={
-                <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
-                  {s === 'ALL' ? 'All' : ORDER_STATUS_META[s].label}
-                  <Badge
-                    badgeContent={counts ? counts[s] : 0}
-                    showZero
-                    max={9999}
-                    color={s === 'PENDING' && counts?.PENDING ? 'warning' : 'default'}
-                    sx={{
-                      '& .MuiBadge-badge': {
-                        position: 'static',
-                        transform: 'none',
-                        fontWeight: 700,
-                        bgcolor: s === 'PENDING' && counts?.PENDING ? undefined : 'action.selected',
-                        color: s === 'PENDING' && counts?.PENDING ? undefined : 'text.primary',
-                      },
-                    }}
-                  />
-                </Box>
-              }
-            />
-          ))}
-        </Tabs>
-
-        {/* Filter bar */}
-        <Box
-          sx={{
-            p: 2,
-            display: 'flex',
-            gap: 1.5,
-            flexWrap: 'wrap',
-            alignItems: 'center',
-            borderBottom: 1,
-            borderColor: 'divider',
-          }}
-        >
-          <TextField
-            size="small"
-            placeholder="Search order #, name, email, phone or TrxID"
-            value={searchInput}
-            onChange={(e) => setSearchInput(e.target.value)}
-            sx={{ flex: '1 1 300px', maxWidth: 420 }}
-            slotProps={{
-              input: {
-                startAdornment: (
-                  <InputAdornment position="start">
-                    <SearchIcon fontSize="small" />
-                  </InputAdornment>
-                ),
-                endAdornment: searchInput ? (
-                  <InputAdornment position="end">
-                    <IconButton size="small" onClick={() => setSearchInput('')} aria-label="Clear search">
-                      <ClearIcon fontSize="small" />
-                    </IconButton>
-                  </InputAdornment>
-                ) : undefined,
-              },
-            }}
-          />
-          <FormControl size="small" sx={{ minWidth: 190 }}>
-            <InputLabel id="payment-status-label">Payment status</InputLabel>
-            <Select
-              labelId="payment-status-label"
-              label="Payment status"
-              value={paymentStatus}
-              onChange={(e) => update({ paymentStatus: e.target.value || null })}
-            >
-              <MenuItem value="">Any</MenuItem>
-              {(Object.keys(PAYMENT_STATUS_META) as PaymentStatus[]).map((s) => (
-                <MenuItem key={s} value={s}>
-                  {PAYMENT_STATUS_META[s].label}
-                </MenuItem>
-              ))}
-            </Select>
-          </FormControl>
-          <FormControl size="small" sx={{ minWidth: 140 }}>
-            <InputLabel id="method-label">Method</InputLabel>
-            <Select
-              labelId="method-label"
-              label="Method"
-              value={method}
-              onChange={(e) => update({ method: e.target.value || null })}
-            >
-              <MenuItem value="">Any</MenuItem>
-              {(Object.keys(PAYMENT_METHOD_META) as PaymentMethodType[]).map((m) => (
-                <MenuItem key={m} value={m}>
-                  {PAYMENT_METHOD_META[m].label}
-                </MenuItem>
-              ))}
-            </Select>
-          </FormControl>
-          <DateRangeFilter
-            value={range}
-            allowAllTime
-            onChange={(r) =>
-              update({
-                range: r.preset === 'all' ? null : r.preset,
-                from: r.preset === 'custom' ? r.from : null,
-                to: r.preset === 'custom' ? r.to : null,
-              })
-            }
-          />
-          {hasFilters && (
-            <Button
-              color="inherit"
-              startIcon={<ResetIcon />}
-              onClick={() => {
-                setSearchInput('');
-                update({ paymentStatus: null, method: null, q: null, range: null, from: null, to: null });
-              }}
-            >
-              Reset
-            </Button>
-          )}
-        </Box>
-
-        {error && (
-          <Alert
-            severity="error"
-            sx={{ m: 2, borderRadius: '10px' }}
-            action={
-              <Button color="inherit" onClick={load}>
-                Retry
-              </Button>
-            }
+      <CustomDataTable
+        rows={rows}
+        columns={columns}
+        loading={loading}
+        countLabel={(n) => `${n} order${n === 1 ? '' : 's'}`}
+        top={
+          <Tabs
+            value={status}
+            onChange={(_, v) => update({ status: v === 'ALL' ? null : v })}
+            variant="scrollable"
+            scrollButtons="auto"
+            sx={{ px: 1.5, borderBottom: 1, borderColor: 'divider' }}
           >
-            {error}
-          </Alert>
-        )}
-
-        <DataGrid
-          rows={rows}
-          columns={columns}
-          loading={loading}
-          rowCount={pagination?.total ?? 0}
-          paginationMode="server"
-          paginationModel={{ page, pageSize }}
-          onPaginationModelChange={onPagination}
-          pageSizeOptions={[10, 25, 50, 100]}
-          disableRowSelectionOnClick
-          disableColumnMenu
-          rowHeight={68}
-          autoHeight
-          onRowClick={({ row }) => navigate(`/dashboard/orders/${row.orderNumber}`, { state: { fromList: true } })}
-          slots={{
-            noRowsOverlay: () => (
-              <EmptyState
-                icon={<OrdersIcon />}
-                title={hasFilters || status !== 'ALL' ? 'No orders match these filters' : 'No orders yet'}
-                description={
-                  hasFilters || status !== 'ALL'
-                    ? 'Try a different status, date range or search term.'
-                    : 'Orders placed on the storefront will appear here.'
+            {STATUS_TABS.map((s) => (
+              <Tab
+                key={s}
+                value={s}
+                sx={{ textTransform: 'none', fontWeight: 600, minHeight: 52 }}
+                label={
+                  <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
+                    {s === 'ALL' ? 'All' : ORDER_STATUS_META[s].label}
+                    <Badge
+                      badgeContent={counts ? counts[s] : 0}
+                      showZero
+                      max={9999}
+                      color={s === 'PENDING' && counts?.PENDING ? 'warning' : 'default'}
+                      sx={{
+                        '& .MuiBadge-badge': {
+                          position: 'static',
+                          transform: 'none',
+                          fontWeight: 700,
+                          bgcolor: s === 'PENDING' && counts?.PENDING ? undefined : 'action.selected',
+                          color: s === 'PENDING' && counts?.PENDING ? undefined : 'text.primary',
+                        },
+                      }}
+                    />
+                  </Box>
                 }
               />
-            ),
-          }}
-          sx={dataGridSx(theme)}
-        />
-      </SectionCard>
+            ))}
+          </Tabs>
+        }
+        filters={
+          <>
+            <FormControl size="small" sx={{ minWidth: 190 }}>
+              <InputLabel id="payment-status-label">Payment status</InputLabel>
+              <Select
+                labelId="payment-status-label"
+                label="Payment status"
+                value={paymentStatus}
+                onChange={(e) => update({ paymentStatus: e.target.value || null })}
+              >
+                <MenuItem value="">Any</MenuItem>
+                {(Object.keys(PAYMENT_STATUS_META) as PaymentStatus[]).map((s) => (
+                  <MenuItem key={s} value={s}>
+                    {PAYMENT_STATUS_META[s].label}
+                  </MenuItem>
+                ))}
+              </Select>
+            </FormControl>
+            <FormControl size="small" sx={{ minWidth: 140 }}>
+              <InputLabel id="method-label">Method</InputLabel>
+              <Select
+                labelId="method-label"
+                label="Method"
+                value={method}
+                onChange={(e) => update({ method: e.target.value || null })}
+              >
+                <MenuItem value="">Any</MenuItem>
+                {(Object.keys(PAYMENT_METHOD_META) as PaymentMethodType[]).map((m) => (
+                  <MenuItem key={m} value={m}>
+                    {PAYMENT_METHOD_META[m].label}
+                  </MenuItem>
+                ))}
+              </Select>
+            </FormControl>
+            <DateRangeFilter
+              value={range}
+              allowAllTime
+              onChange={(r) =>
+                update({
+                  range: r.preset === 'all' ? null : r.preset,
+                  from: r.preset === 'custom' ? r.from : null,
+                  to: r.preset === 'custom' ? r.to : null,
+                })
+              }
+            />
+            {hasFilters && (
+              <Button
+                color="inherit"
+                startIcon={<ResetIcon />}
+                onClick={() => {
+                  setSearchInput('');
+                  update({ paymentStatus: null, method: null, q: null, range: null, from: null, to: null });
+                }}
+              >
+                Reset
+              </Button>
+            )}
+          </>
+        }
+        banner={
+          error && (
+            <Alert
+              severity="error"
+              sx={{ m: 2, borderRadius: '4px' }}
+              action={
+                <Button color="inherit" onClick={load}>
+                  Retry
+                </Button>
+              }
+            >
+              {error}
+            </Alert>
+          )
+        }
+        height="auto"
+        checkboxSelection={false}
+        rowHeight={68}
+        onRowClick={({ row }) => navigate(`/dashboard/orders/${row.orderNumber}`, { state: { fromList: true } })}
+        server={{
+          rowCount: pagination?.total ?? 0,
+          paginationModel: { page, pageSize },
+          onPaginationModelChange: onPagination,
+        }}
+        searchValue={searchInput}
+        onSearchChange={setSearchInput}
+        searchPlaceholder="Search order #, name, email, phone or TrxID"
+        emptyState={
+          <EmptyState
+            icon={<OrdersIcon />}
+            title={hasFilters || status !== 'ALL' ? 'No orders match these filters' : 'No orders yet'}
+            description={
+              hasFilters || status !== 'ALL'
+                ? 'Try a different status, date range or search term.'
+                : 'Orders placed on the storefront will appear here.'
+            }
+          />
+        }
+      />
     </Box>
   );
 };

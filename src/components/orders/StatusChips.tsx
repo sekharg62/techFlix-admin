@@ -8,7 +8,7 @@ import {
   PAYMENT_STATUS_META,
 } from '../../utils/orderFormat';
 
-const chipSx = { fontWeight: 700, borderRadius: '8px', fontSize: '0.82rem', letterSpacing: '0.02em' } as const;
+const chipSx = { fontWeight: 700, borderRadius: '999px', fontSize: '0.82rem', letterSpacing: '0.02em' } as const;
 
 export const OrderStatusChip: React.FC<{ status: OrderStatus; size?: 'small' | 'medium' }> = ({
   status,
@@ -46,7 +46,7 @@ export const PaymentMethodBadge: React.FC<{ method: PaymentMethodType }> = ({ me
         gap: 0.75,
         px: 1,
         py: 0.25,
-        borderRadius: '6px',
+        borderRadius: '999px',
         fontSize: '0.82rem',
         lineHeight: 1.6,
         fontWeight: 700,

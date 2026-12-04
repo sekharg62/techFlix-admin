@@ -18,7 +18,7 @@ export const OrderNextAction: React.FC<OrderNextActionProps> = ({ order, onVerif
     return (
       <Alert
         severity="warning"
-        sx={{ borderRadius: '12px', alignItems: 'center' }}
+        sx={{ borderRadius: '6px', alignItems: 'center' }}
         action={
           <Button color="inherit" variant="outlined" size="small" onClick={() => onVerify(pendingPayment)}>
             Review payment
@@ -34,7 +34,7 @@ export const OrderNextAction: React.FC<OrderNextActionProps> = ({ order, onVerif
 
   if (order.status === 'PENDING' && order.paymentStatus === 'REJECTED') {
     return (
-      <Alert severity="error" sx={{ borderRadius: '12px' }}>
+      <Alert severity="error" sx={{ borderRadius: '6px' }}>
         <AlertTitle sx={{ fontWeight: 700 }}>Waiting for the customer</AlertTitle>
         The last payment was rejected. The customer can submit a new transaction ID from the tracking page — or cancel
         the order if it should not continue.
@@ -46,7 +46,7 @@ export const OrderNextAction: React.FC<OrderNextActionProps> = ({ order, onVerif
     return (
       <Alert
         severity="info"
-        sx={{ borderRadius: '12px', alignItems: 'center' }}
+        sx={{ borderRadius: '6px', alignItems: 'center' }}
         action={
           <Button color="inherit" variant="outlined" size="small" onClick={onScrollToItems}>
             Go to items
@@ -61,7 +61,7 @@ export const OrderNextAction: React.FC<OrderNextActionProps> = ({ order, onVerif
 
   if (order.status === 'DELIVERED') {
     return (
-      <Alert severity="success" sx={{ borderRadius: '12px' }}>
+      <Alert severity="success" sx={{ borderRadius: '6px' }}>
         <AlertTitle sx={{ fontWeight: 700 }}>Order complete</AlertTitle>
         Every item has been delivered to {order.customerName}.
       </Alert>

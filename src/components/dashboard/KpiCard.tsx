@@ -33,7 +33,7 @@ export const KpiCard: React.FC<KpiCardProps> = ({ title, value, icon, trend, cap
         p: { xs: 1.75, sm: 2.5 },
         height: '100%',
         minWidth: 0,
-        borderRadius: '16px',
+        borderRadius: '6px',
         backgroundColor: isDark ? '#121216' : '#ffffff',
         border: `1px solid ${isDark ? alpha('#ffffff', 0.08) : alpha('#000000', 0.08)}`,
         position: 'relative',
@@ -59,7 +59,7 @@ export const KpiCard: React.FC<KpiCardProps> = ({ title, value, icon, trend, cap
           sx={{
             display: 'flex',
             p: 1,
-            borderRadius: '10px',
+            borderRadius: '4px',
             color,
             backgroundColor: alpha(color, 0.14),
             '& svg': { fontSize: 20 },

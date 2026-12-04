@@ -104,15 +104,15 @@ export const OrderDetails: React.FC = () => {
         <Grid container spacing={3}>
           <Grid size={{ xs: 12, lg: 8 }}>
             <Stack spacing={3}>
-              <Skeleton variant="rounded" height={150} sx={{ borderRadius: '16px' }} />
-              <Skeleton variant="rounded" height={260} sx={{ borderRadius: '16px' }} />
-              <Skeleton variant="rounded" height={200} sx={{ borderRadius: '16px' }} />
+              <Skeleton variant="rounded" height={150} sx={{ borderRadius: '6px' }} />
+              <Skeleton variant="rounded" height={260} sx={{ borderRadius: '6px' }} />
+              <Skeleton variant="rounded" height={200} sx={{ borderRadius: '6px' }} />
             </Stack>
           </Grid>
           <Grid size={{ xs: 12, lg: 4 }}>
             <Stack spacing={3}>
-              <Skeleton variant="rounded" height={220} sx={{ borderRadius: '16px' }} />
-              <Skeleton variant="rounded" height={220} sx={{ borderRadius: '16px' }} />
+              <Skeleton variant="rounded" height={220} sx={{ borderRadius: '6px' }} />
+              <Skeleton variant="rounded" height={220} sx={{ borderRadius: '6px' }} />
             </Stack>
           </Grid>
         </Grid>
@@ -128,7 +128,7 @@ export const OrderDetails: React.FC = () => {
         </Button>
         <Alert
           severity="error"
-          sx={{ borderRadius: '12px' }}
+          sx={{ borderRadius: '6px' }}
           action={
             <Button color="inherit" onClick={() => load()}>
               Retry

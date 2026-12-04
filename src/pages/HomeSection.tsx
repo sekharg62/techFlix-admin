@@ -453,7 +453,7 @@ export const HomeSection: React.FC = () => {
                 backgroundColor: tagStyle.bg,
                 border: `1px solid ${tagStyle.border}`,
                 color: tagStyle.text,
-                borderRadius: '6px',
+                borderRadius: '999px',
                 textTransform: 'lowercase',
               }}
             />
@@ -631,7 +631,7 @@ export const HomeSection: React.FC = () => {
             <Box
               sx={{
                 p: 1,
-                borderRadius: '12px',
+                borderRadius: '6px',
                 background: isDarkMode
                   ? 'linear-gradient(135deg, rgba(99, 102, 241, 0.2) 0%, rgba(168, 85, 247, 0.2) 100%)'
                   : 'linear-gradient(135deg, rgba(99, 102, 241, 0.12) 0%, rgba(168, 85, 247, 0.12) 100%)',
@@ -658,7 +658,7 @@ export const HomeSection: React.FC = () => {
             onClick={fetchSections}
             disabled={loading}
             sx={{
-              borderRadius: '10px',
+              borderRadius: '4px',
               textTransform: 'none',
               fontWeight: 600,
               px: 2,
@@ -672,7 +672,7 @@ export const HomeSection: React.FC = () => {
             startIcon={<AddIcon />}
             onClick={handleOpenCreate}
             sx={{
-              borderRadius: '10px',
+              borderRadius: '4px',
               textTransform: 'none',
               fontWeight: 600,
               px: 2.5,
@@ -695,7 +695,7 @@ export const HomeSection: React.FC = () => {
             elevation={0}
             sx={{
               p: 2.5,
-              borderRadius: '16px',
+              borderRadius: '6px',
               backgroundColor: isDarkMode ? alpha(theme.palette.background.paper, 0.6) : '#fff',
               backdropFilter: 'blur(10px)',
               border: `1px solid ${isDarkMode ? alpha(theme.palette.divider, 0.1) : alpha(theme.palette.divider, 0.8)}`,
@@ -715,7 +715,7 @@ export const HomeSection: React.FC = () => {
             <Box
               sx={{
                 p: 1.5,
-                borderRadius: '12px',
+                borderRadius: '6px',
                 backgroundColor: alpha(theme.palette.primary.main, 0.12),
                 color: theme.palette.primary.main,
               }}
@@ -730,7 +730,7 @@ export const HomeSection: React.FC = () => {
             elevation={0}
             sx={{
               p: 2.5,
-              borderRadius: '16px',
+              borderRadius: '6px',
               backgroundColor: isDarkMode ? alpha(theme.palette.background.paper, 0.6) : '#fff',
               backdropFilter: 'blur(10px)',
               border: `1px solid ${isDarkMode ? alpha(theme.palette.divider, 0.1) : alpha(theme.palette.divider, 0.8)}`,
@@ -750,7 +750,7 @@ export const HomeSection: React.FC = () => {
             <Box
               sx={{
                 p: 1.5,
-                borderRadius: '12px',
+                borderRadius: '6px',
                 backgroundColor: alpha('#38bdf8', 0.12),
                 color: '#38bdf8',
               }}
@@ -765,7 +765,7 @@ export const HomeSection: React.FC = () => {
             elevation={0}
             sx={{
               p: 2.5,
-              borderRadius: '16px',
+              borderRadius: '6px',
               backgroundColor: isDarkMode ? alpha(theme.palette.background.paper, 0.6) : '#fff',
               backdropFilter: 'blur(10px)',
               border: `1px solid ${isDarkMode ? alpha(theme.palette.divider, 0.1) : alpha(theme.palette.divider, 0.8)}`,
@@ -785,7 +785,7 @@ export const HomeSection: React.FC = () => {
             <Box
               sx={{
                 p: 1.5,
-                borderRadius: '12px',
+                borderRadius: '6px',
                 backgroundColor: alpha('#10b981', 0.12),
                 color: '#10b981',
               }}
@@ -816,7 +816,7 @@ export const HomeSection: React.FC = () => {
         maxWidth="md"
         slotProps={{ paper: {
           sx: {
-            borderRadius: '20px',
+            borderRadius: '8px',
             backgroundColor: isDarkMode ? '#1e293b' : '#ffffff',
             backgroundImage: 'none',
             border: `1px solid ${isDarkMode ? alpha('#ffffff', 0.1) : alpha('#000000', 0.08)}`,
@@ -838,7 +838,7 @@ export const HomeSection: React.FC = () => {
               <Box
                 sx={{
                   p: 1,
-                  borderRadius: '10px',
+                  borderRadius: '4px',
                   backgroundColor: alpha(theme.palette.primary.main, 0.15),
                   color: 'primary.main',
                   display: 'flex',
@@ -862,7 +862,7 @@ export const HomeSection: React.FC = () => {
 
           <DialogContent sx={{ p: { xs: 2, sm: 3 }, pt: 1 }}>
             {formError && (
-              <Alert severity="error" sx={{ mb: 2.5, borderRadius: '10px' }} onClose={() => setFormError('')}>
+              <Alert severity="error" sx={{ mb: 2.5, borderRadius: '4px' }} onClose={() => setFormError('')}>
                 {formError}
               </Alert>
             )}
@@ -976,7 +976,7 @@ export const HomeSection: React.FC = () => {
                         avatar={<Avatar src={option.imgUrl || ''}>{option.name[0]}</Avatar>}
                         label={option.name}
                         size="small"
-                        sx={{ borderRadius: '8px' }}
+                        sx={{ borderRadius: '999px' }}
                       />
                     ))
                   }
@@ -990,7 +990,7 @@ export const HomeSection: React.FC = () => {
               onClick={handleCloseModal}
               disabled={saving}
               variant="outlined"
-              sx={{ borderRadius: '10px', textTransform: 'none', px: 2.5 }}
+              sx={{ borderRadius: '4px', textTransform: 'none', px: 2.5 }}
             >
               Cancel
             </Button>
@@ -999,7 +999,7 @@ export const HomeSection: React.FC = () => {
               disabled={saving}
               variant="contained"
               sx={{
-                borderRadius: '10px',
+                borderRadius: '4px',
                 textTransform: 'none',
                 px: 3,
                 fontWeight: 600,
@@ -1030,7 +1030,7 @@ export const HomeSection: React.FC = () => {
         maxWidth="md"
         slotProps={{ paper: {
           sx: {
-            borderRadius: '20px',
+            borderRadius: '8px',
             backgroundColor: isDarkMode ? '#1e293b' : '#ffffff',
             backgroundImage: 'none',
             border: `1px solid ${isDarkMode ? alpha('#ffffff', 0.1) : alpha('#000000', 0.08)}`,
@@ -1050,7 +1050,7 @@ export const HomeSection: React.FC = () => {
             <Box
               sx={{
                 p: 1,
-                borderRadius: '10px',
+                borderRadius: '4px',
                 backgroundColor: alpha(theme.palette.primary.main, 0.15),
                 color: 'primary.main',
                 display: 'flex',
@@ -1080,7 +1080,7 @@ export const HomeSection: React.FC = () => {
             sx={{
               p: 2.5,
               mb: 3,
-              borderRadius: '14px',
+              borderRadius: '6px',
               backgroundColor: isDarkMode ? alpha('#0f172a', 0.6) : alpha('#f8fafc', 0.8),
               border: `1px dashed ${isDarkMode ? alpha('#6366f1', 0.3) : alpha('#6366f1', 0.4)}`,
             }}
@@ -1152,7 +1152,7 @@ export const HomeSection: React.FC = () => {
               sx={{
                 p: 4,
                 textAlign: 'center',
-                borderRadius: '12px',
+                borderRadius: '6px',
                 backgroundColor: isDarkMode ? alpha('#000000', 0.2) : alpha('#f1f5f9', 0.6),
                 border: `1px solid ${isDarkMode ? alpha(theme.palette.divider, 0.1) : alpha(theme.palette.divider, 0.6)}`,
               }}
@@ -1171,7 +1171,7 @@ export const HomeSection: React.FC = () => {
               sx={{
                 maxHeight: 380,
                 overflowY: 'auto',
-                borderRadius: '12px',
+                borderRadius: '6px',
                 backgroundColor: isDarkMode ? alpha('#0f172a', 0.4) : '#fff',
                 border: `1px solid ${isDarkMode ? alpha(theme.palette.divider, 0.1) : alpha(theme.palette.divider, 0.6)}`,
               }}
@@ -1266,7 +1266,7 @@ export const HomeSection: React.FC = () => {
           <Button
             onClick={() => setManageProductsModalOpen(false)}
             variant="contained"
-            sx={{ borderRadius: '10px', textTransform: 'none', px: 3 }}
+            sx={{ borderRadius: '4px', textTransform: 'none', px: 3 }}
           >
             Done
           </Button>
@@ -1279,7 +1279,7 @@ export const HomeSection: React.FC = () => {
         onClose={() => !deleting && setDeleteDialogOpen(false)}
         slotProps={{ paper: {
           sx: {
-            borderRadius: '16px',
+            borderRadius: '6px',
             p: 1,
             backgroundColor: isDarkMode ? '#1e293b' : '#ffffff',
           },

@@ -96,7 +96,7 @@ const ItemRow: React.FC<{ item: OrderItem; canDeliver: boolean; blockedReason: s
           variant="rounded"
           src={item.productImgUrl || undefined}
           alt={item.productName}
-          sx={{ width: 52, height: 52, borderRadius: '10px', bgcolor: 'action.hover' }}
+          sx={{ width: 52, height: 52, borderRadius: '4px', bgcolor: 'action.hover' }}
         >
           {item.productName.charAt(0)}
         </Avatar>
@@ -154,7 +154,7 @@ const ItemRow: React.FC<{ item: OrderItem; canDeliver: boolean; blockedReason: s
               sx={(theme) => ({
                 mt: 1.5,
                 p: 1.5,
-                borderRadius: '10px',
+                borderRadius: '4px',
                 backgroundColor: alpha(theme.palette.success.main, 0.06),
                 border: `1px dashed ${alpha(theme.palette.success.main, 0.35)}`,
                 display: 'flex',

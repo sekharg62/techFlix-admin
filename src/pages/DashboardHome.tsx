@@ -113,7 +113,7 @@ export const DashboardHome: React.FC = () => {
       {error && (
         <Alert
           severity="error"
-          sx={{ mb: 3, borderRadius: '12px' }}
+          sx={{ mb: 3, borderRadius: '6px' }}
           action={
             <Button color="inherit" onClick={load}>
               Retry
@@ -128,7 +128,7 @@ export const DashboardHome: React.FC = () => {
         <Alert
           severity="warning"
           icon={<PendingIcon />}
-          sx={{ mb: 3, borderRadius: '12px', alignItems: 'center' }}
+          sx={{ mb: 3, borderRadius: '6px', alignItems: 'center' }}
           action={
             <Button
               color="inherit"

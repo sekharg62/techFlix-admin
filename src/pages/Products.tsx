@@ -555,7 +555,7 @@ export const Products: React.FC = () => {
                   bgcolor: alpha(theme.palette.primary.main, 0.15),
                   color: theme.palette.primary.main,
                   fontWeight: 700,
-                  borderRadius: '10px',
+                  borderRadius: '4px',
                   border: `1px solid ${alpha(theme.palette.primary.main, 0.3)}`,
                 }}
               >
@@ -584,7 +584,7 @@ export const Products: React.FC = () => {
                       fontWeight: 700,
                       backgroundColor: alpha(theme.palette.primary.main, 0.12),
                       color: theme.palette.primary.main,
-                      borderRadius: '5px',
+                      borderRadius: '999px',
                     }}
                   />
                   {prod.smallDesc && (
@@ -624,7 +624,7 @@ export const Products: React.FC = () => {
                 sx={{
                   fontWeight: 700,
                   fontSize: '0.82rem',
-                  borderRadius: '8px',
+                  borderRadius: '999px',
                 }}
               />
             </Box>
@@ -659,7 +659,7 @@ export const Products: React.FC = () => {
                   sx={{
                     fontWeight: 700,
                     fontSize: '0.82rem',
-                    borderRadius: '6px',
+                    borderRadius: '999px',
                     borderColor: isDarkMode ? alpha('#ffffff', 0.2) : alpha('#000000', 0.2),
                     backgroundColor: isDarkMode ? alpha('#ffffff', 0.04) : alpha('#000000', 0.03),
                   }}
@@ -676,7 +676,7 @@ export const Products: React.FC = () => {
                       fontWeight: 800,
                       backgroundColor: alpha(theme.palette.primary.main, 0.15),
                       color: theme.palette.primary.main,
-                      borderRadius: '6px',
+                      borderRadius: '999px',
                     }}
                   />
                 </Tooltip>
@@ -702,7 +702,7 @@ export const Products: React.FC = () => {
                   sx={{
                     fontSize: '0.8rem',
                     fontWeight: 600,
-                    borderRadius: '6px',
+                    borderRadius: '999px',
                     backgroundColor: isDarkMode ? alpha('#ffffff', 0.06) : alpha('#000000', 0.06),
                   }}
                 />
@@ -830,7 +830,7 @@ export const Products: React.FC = () => {
               onClick={fetchProducts}
               disabled={loading}
               sx={{
-                borderRadius: '12px',
+                borderRadius: '6px',
                 border: `1px solid ${isDarkMode ? alpha('#ffffff', 0.15) : alpha('#000000', 0.15)}`,
                 p: 1.2,
                 backgroundColor: isDarkMode ? alpha('#ffffff', 0.03) : alpha('#000000', 0.02),
@@ -849,7 +849,7 @@ export const Products: React.FC = () => {
               fontWeight: 700,
               px: 3,
               py: 1.2,
-              borderRadius: '12px',
+              borderRadius: '6px',
               boxShadow: `0 8px 20px ${alpha(theme.palette.primary.main, 0.35)}`,
               '&:hover': {
                 boxShadow: `0 10px 24px ${alpha(theme.palette.primary.main, 0.5)}`,
@@ -873,7 +873,7 @@ export const Products: React.FC = () => {
           elevation={0}
           sx={{
             p: { xs: 1.5, sm: 2.5 },
-            borderRadius: '16px',
+            borderRadius: '6px',
             backgroundColor: isDarkMode ? '#131318' : '#ffffff',
             border: `1px solid ${isDarkMode ? alpha('#ffffff', 0.08) : alpha('#000000', 0.08)}`,
             display: 'flex',
@@ -888,7 +888,7 @@ export const Products: React.FC = () => {
               color: theme.palette.primary.main,
               width: { xs: 36, sm: 46 },
               height: { xs: 36, sm: 46 },
-              borderRadius: '12px',
+              borderRadius: '6px',
             }}
           >
             <InventoryIcon />
@@ -907,7 +907,7 @@ export const Products: React.FC = () => {
           elevation={0}
           sx={{
             p: { xs: 1.5, sm: 2.5 },
-            borderRadius: '16px',
+            borderRadius: '6px',
             backgroundColor: isDarkMode ? '#131318' : '#ffffff',
             border: `1px solid ${isDarkMode ? alpha('#ffffff', 0.08) : alpha('#000000', 0.08)}`,
             display: 'flex',
@@ -922,7 +922,7 @@ export const Products: React.FC = () => {
               color: theme.palette.success?.main || '#2e7d32',
               width: { xs: 36, sm: 46 },
               height: { xs: 36, sm: 46 },
-              borderRadius: '12px',
+              borderRadius: '6px',
             }}
           >
             <CheckCircleIcon />
@@ -941,7 +941,7 @@ export const Products: React.FC = () => {
           elevation={0}
           sx={{
             p: { xs: 1.5, sm: 2.5 },
-            borderRadius: '16px',
+            borderRadius: '6px',
             backgroundColor: isDarkMode ? '#131318' : '#ffffff',
             border: `1px solid ${isDarkMode ? alpha('#ffffff', 0.08) : alpha('#000000', 0.08)}`,
             display: 'flex',
@@ -956,7 +956,7 @@ export const Products: React.FC = () => {
               color: theme.palette.warning?.main || '#ed6c02',
               width: { xs: 36, sm: 46 },
               height: { xs: 36, sm: 46 },
-              borderRadius: '12px',
+              borderRadius: '6px',
             }}
           >
             <LoyaltyIcon />
@@ -975,7 +975,7 @@ export const Products: React.FC = () => {
           elevation={0}
           sx={{
             p: { xs: 1.5, sm: 2.5 },
-            borderRadius: '16px',
+            borderRadius: '6px',
             backgroundColor: isDarkMode ? '#131318' : '#ffffff',
             border: `1px solid ${isDarkMode ? alpha('#ffffff', 0.08) : alpha('#000000', 0.08)}`,
             display: 'flex',
@@ -990,7 +990,7 @@ export const Products: React.FC = () => {
               color: theme.palette.info?.main || '#0288d1',
               width: { xs: 36, sm: 46 },
               height: { xs: 36, sm: 46 },
-              borderRadius: '12px',
+              borderRadius: '6px',
             }}
           >
             <CategoryIcon />
@@ -1012,7 +1012,7 @@ export const Products: React.FC = () => {
         sx={{
           p: 2,
           px: 2.5,
-          borderRadius: '16px',
+          borderRadius: '6px',
           backgroundColor: isDarkMode ? '#121216' : '#ffffff',
           border: `1px solid ${isDarkMode ? alpha('#ffffff', 0.08) : alpha('#000000', 0.08)}`,
           display: 'flex',
@@ -1060,7 +1060,7 @@ export const Products: React.FC = () => {
               display: 'flex',
               alignItems: 'center',
               backgroundColor: isDarkMode ? alpha('#ffffff', 0.05) : alpha('#000000', 0.03),
-              borderRadius: '10px',
+              borderRadius: '4px',
               px: 1.5,
               border: `1px solid ${isDarkMode ? alpha('#ffffff', 0.1) : alpha('#000000', 0.1)}`,
               minWidth: 240,
@@ -1121,7 +1121,7 @@ export const Products: React.FC = () => {
         maxWidth="md"
         slotProps={{ paper: {
           sx: {
-            borderRadius: '20px',
+            borderRadius: '8px',
             backgroundColor: isDarkMode ? '#16161d' : '#ffffff',
             backgroundImage: 'none',
             border: `1px solid ${isDarkMode ? alpha('#ffffff', 0.1) : alpha('#000000', 0.1)}`,
@@ -1188,7 +1188,7 @@ export const Products: React.FC = () => {
         <form onSubmit={handleSubmitForm}>
           <DialogContent sx={{ p: { xs: 2, sm: 3 }, display: 'flex', flexDirection: 'column', gap: 2.5, maxHeight: { xs: 'calc(100vh - 210px)', sm: '68vh' }, overflowY: 'auto' }}>
             {formError && (
-              <Alert severity="error" sx={{ borderRadius: '10px' }}>
+              <Alert severity="error" sx={{ borderRadius: '4px' }}>
                 {formError}
               </Alert>
             )}
@@ -1232,7 +1232,7 @@ export const Products: React.FC = () => {
                     alignItems: 'center',
                     justifyContent: 'space-between',
                     p: 2,
-                    borderRadius: '12px',
+                    borderRadius: '6px',
                     backgroundColor: isDarkMode ? alpha('#ffffff', 0.03) : alpha('#000000', 0.02),
                     border: `1px solid ${isDarkMode ? alpha('#ffffff', 0.08) : alpha('#000000', 0.08)}`,
                   }}
@@ -1263,7 +1263,7 @@ export const Products: React.FC = () => {
                 <Box
                   sx={{
                     p: 2,
-                    borderRadius: '14px',
+                    borderRadius: '6px',
                     backgroundColor: isDarkMode ? alpha('#ffffff', 0.02) : alpha('#000000', 0.02),
                     border: `1px dashed ${isDarkMode ? alpha('#ffffff', 0.15) : alpha('#000000', 0.15)}`,
                     display: 'flex',
@@ -1280,7 +1280,7 @@ export const Products: React.FC = () => {
                       sx={{
                         width: 90,
                         height: 90,
-                        borderRadius: '12px',
+                        borderRadius: '6px',
                         overflow: 'hidden',
                         backgroundColor: isDarkMode ? '#111116' : '#eef0f5',
                         display: 'flex',
@@ -1340,7 +1340,7 @@ export const Products: React.FC = () => {
                     <LinearProgress
                       variant={uploadProgress > 0 ? 'determinate' : 'indeterminate'}
                       value={uploadProgress}
-                      sx={{ borderRadius: 4, height: 6 }}
+                      sx={{ borderRadius: '2px', height: 6 }}
                     />
                   )}
                 </Box>
@@ -1379,7 +1379,7 @@ export const Products: React.FC = () => {
                   elevation={0}
                   sx={{
                     p: 2.5,
-                    borderRadius: '14px',
+                    borderRadius: '6px',
                     backgroundColor: isDarkMode ? alpha('#ffffff', 0.03) : alpha('#000000', 0.02),
                     border: `1px solid ${isDarkMode ? alpha('#ffffff', 0.1) : alpha('#000000', 0.1)}`,
                     display: 'flex',
@@ -1434,7 +1434,7 @@ export const Products: React.FC = () => {
                   elevation={0}
                   sx={{
                     p: 2.5,
-                    borderRadius: '14px',
+                    borderRadius: '6px',
                     backgroundColor: isDarkMode ? alpha('#ffffff', 0.03) : alpha('#000000', 0.02),
                     border: `1px solid ${isDarkMode ? alpha('#ffffff', 0.1) : alpha('#000000', 0.1)}`,
                     display: 'flex',
@@ -1520,7 +1520,7 @@ export const Products: React.FC = () => {
                       elevation={0}
                       sx={{
                         p: 2,
-                        borderRadius: '12px',
+                        borderRadius: '6px',
                         backgroundColor: isDarkMode ? '#181822' : '#f8f9fc',
                         border: `1px solid ${isDarkMode ? alpha('#ffffff', 0.1) : alpha('#000000', 0.1)}`,
                         display: 'flex',
@@ -1567,7 +1567,7 @@ export const Products: React.FC = () => {
                           sx={{
                             p: 4,
                             textAlign: 'center',
-                            borderRadius: '12px',
+                            borderRadius: '6px',
                             border: `1px dashed ${isDarkMode ? alpha('#ffffff', 0.15) : alpha('#000000', 0.15)}`,
                             color: 'text.secondary',
                           }}
@@ -1586,7 +1586,7 @@ export const Products: React.FC = () => {
                             elevation={0}
                             sx={{
                               p: 2,
-                              borderRadius: '14px',
+                              borderRadius: '6px',
                               border: `1px solid ${alpha(theme.palette.primary.main, 0.35)}`,
                               backgroundColor: isDarkMode ? alpha(theme.palette.primary.main, 0.05) : alpha(theme.palette.primary.main, 0.03),
                               display: 'flex',
@@ -1696,7 +1696,7 @@ export const Products: React.FC = () => {
                           justifyContent: 'space-between',
                           p: 1.2,
                           px: 1.8,
-                          borderRadius: '10px',
+                          borderRadius: '4px',
                           backgroundColor: isDarkMode ? alpha('#ffffff', 0.04) : alpha('#000000', 0.03),
                           border: `1px solid ${isDarkMode ? alpha('#ffffff', 0.07) : alpha('#000000', 0.07)}`,
                         }}
@@ -1752,7 +1752,7 @@ export const Products: React.FC = () => {
                         key={idx}
                         label={t}
                         onDelete={() => handleRemoveType(t)}
-                        sx={{ fontWeight: 600, borderRadius: '8px' }}
+                        sx={{ fontWeight: 600, borderRadius: '999px' }}
                       />
                     ))}
                   </Box>
@@ -1776,7 +1776,7 @@ export const Products: React.FC = () => {
                   variant="outlined"
                   size="small"
                   onClick={() => setActiveTab((prev) => prev - 1)}
-                  sx={{ borderRadius: '10px' }}
+                  sx={{ borderRadius: '4px' }}
                 >
                   Previous Step
                 </Button>
@@ -1786,7 +1786,7 @@ export const Products: React.FC = () => {
                   variant="outlined"
                   size="small"
                   onClick={() => setActiveTab((prev) => prev + 1)}
-                  sx={{ borderRadius: '10px' }}
+                  sx={{ borderRadius: '4px' }}
                 >
                   Next Step
                 </Button>
@@ -1799,7 +1799,7 @@ export const Products: React.FC = () => {
                 variant="outlined"
                 color="inherit"
                 disabled={saving || uploadingImage}
-                sx={{ borderRadius: '10px' }}
+                sx={{ borderRadius: '4px' }}
               >
                 Cancel
               </Button>
@@ -1809,7 +1809,7 @@ export const Products: React.FC = () => {
                 color="primary"
                 disabled={saving || uploadingImage}
                 startIcon={saving ? <CircularProgress size={18} color="inherit" /> : undefined}
-                sx={{ borderRadius: '10px', px: 3, fontWeight: 700 }}
+                sx={{ borderRadius: '4px', px: 3, fontWeight: 700 }}
               >
                 {saving ? 'Saving...' : editingProduct ? 'Save Changes' : 'Create Product'}
               </Button>
@@ -1826,7 +1826,7 @@ export const Products: React.FC = () => {
         maxWidth="sm"
         slotProps={{ paper: {
           sx: {
-            borderRadius: '20px',
+            borderRadius: '8px',
             backgroundColor: isDarkMode ? '#16161d' : '#ffffff',
             backgroundImage: 'none',
             border: `1px solid ${isDarkMode ? alpha('#ffffff', 0.1) : alpha('#000000', 0.1)}`,
@@ -1858,7 +1858,7 @@ export const Products: React.FC = () => {
                   sx={{
                     width: '100%',
                     height: 180,
-                    borderRadius: '14px',
+                    borderRadius: '6px',
                     overflow: 'hidden',
                     backgroundColor: isDarkMode ? '#111116' : '#eef0f5',
                     border: `1px solid ${isDarkMode ? alpha('#ffffff', 0.1) : alpha('#000000', 0.1)}`,
@@ -1874,13 +1874,13 @@ export const Products: React.FC = () => {
                     label={getCategoryName(previewProduct)}
                     size="small"
                     color="primary"
-                    sx={{ fontWeight: 700, borderRadius: '6px' }}
+                    sx={{ fontWeight: 700, borderRadius: '999px' }}
                   />
                   <Chip
                     label={previewProduct.stock ? 'In Stock' : 'Out of Stock'}
                     size="small"
                     color={previewProduct.stock ? 'success' : 'error'}
-                    sx={{ fontWeight: 700, borderRadius: '6px' }}
+                    sx={{ fontWeight: 700, borderRadius: '999px' }}
                   />
                 </Box>
                 <Typography variant="h5" sx={{ fontWeight: 700, mt: 1 }}>
@@ -1904,7 +1904,7 @@ export const Products: React.FC = () => {
                       key={i}
                       sx={{
                         p: 1.5,
-                        borderRadius: '10px',
+                        borderRadius: '4px',
                         backgroundColor: isDarkMode ? '#1e1e28' : '#f0f2f8',
                         display: 'flex',
                         flexDirection: 'column',
@@ -1954,7 +1954,7 @@ export const Products: React.FC = () => {
         onClose={() => !deleting && setDeleteDialogOpen(false)}
         slotProps={{ paper: {
           sx: {
-            borderRadius: '16px',
+            borderRadius: '6px',
             p: 1,
             backgroundColor: isDarkMode ? '#16161d' : '#ffffff',
           },

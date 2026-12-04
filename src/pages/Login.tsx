@@ -89,7 +89,7 @@ export const Login: React.FC = () => {
           elevation={12}
           sx={{
             p: 4,
-            borderRadius: 3,
+            borderRadius: '6px',
             bgcolor: 'background.paper',
             border: '1px solid rgba(255, 255, 255, 0.08)',
             boxShadow: '0 20px 40px rgba(0,0,0,0.6)',
@@ -185,7 +185,7 @@ export const Login: React.FC = () => {
                 py: 1.5,
                 fontWeight: 600,
                 fontSize: '1rem',
-                borderRadius: 2,
+                borderRadius: '4px',
                 textTransform: 'none',
                 boxShadow: '0 4px 14px rgba(229, 9, 20, 0.4)',
                 '&:hover': {

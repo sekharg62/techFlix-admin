@@ -6,19 +6,14 @@ import {
   Button,
   Chip,
   IconButton,
-  InputAdornment,
   Paper,
-  TextField,
   Tooltip,
   Typography,
   alpha,
   useTheme,
 } from '@mui/material';
-import { DataGrid } from '@mui/x-data-grid';
 import type { GridColDef, GridPaginationModel } from '@mui/x-data-grid';
 import {
-  Search as SearchIcon,
-  Clear as ClearIcon,
   Refresh as RefreshIcon,
   NotificationsActive as AlertsIcon,
   WhatsApp as WhatsAppIcon,
@@ -27,9 +22,8 @@ import { subscriptionAlertService } from '../services/orderService';
 import { getErrorMessage } from '../services/apiClient';
 import type { AlertBucket, AlertSummary, Pagination, SubscriptionAlert } from '../types/order';
 import { PageHeader } from '../components/common/PageHeader';
-import { SectionCard } from '../components/common/SectionCard';
 import { EmptyState } from '../components/common/EmptyState';
-import { dataGridSx } from '../components/common/dataGridSx';
+import { CustomDataTable } from '../components/common/CustomDataTable';
 import { useDebouncedValue } from '../hooks/useDebouncedValue';
 import { formatDate, itemPlanLabel } from '../utils/orderFormat';
 
@@ -176,7 +170,7 @@ export const SubscriptionAlerts: React.FC = () => {
               label={daysLeftLabel(row.daysLeft)}
               color={tone === 'default' ? 'default' : tone}
               variant={tone === 'default' ? 'outlined' : 'filled'}
-              sx={{ fontWeight: 700, borderRadius: '6px' }}
+              sx={{ fontWeight: 700, borderRadius: '999px' }}
             />
           );
         },
@@ -316,7 +310,7 @@ export const SubscriptionAlerts: React.FC = () => {
                 cursor: 'pointer',
                 font: 'inherit',
                 color: 'inherit',
-                borderRadius: '12px',
+                borderRadius: '6px',
                 border: `1.5px solid ${selected ? color : theme.palette.divider}`,
                 bgcolor: selected ? alpha(color, 0.1) : 'background.paper',
                 transition: 'all 0.15s ease',
@@ -337,81 +331,51 @@ export const SubscriptionAlerts: React.FC = () => {
         })}
       </Box>
 
-      <SectionCard noPadding>
-        <Box sx={{ p: 2, display: 'flex', gap: 1.5, flexWrap: 'wrap', alignItems: 'center', borderBottom: 1, borderColor: 'divider' }}>
-          <Typography variant="subtitle1" sx={{ fontWeight: 700, mr: 'auto' }}>
-            {active.label} · {active.hint.toLowerCase()}
-            {pagination ? ` (${pagination.total})` : ''}
-          </Typography>
-          <TextField
-            size="small"
-            placeholder="Search name, email, phone, order # or product"
-            value={searchInput}
-            onChange={(e) => setSearchInput(e.target.value)}
-            sx={{ flex: '1 1 280px', maxWidth: 400 }}
-            slotProps={{
-              input: {
-                startAdornment: (
-                  <InputAdornment position="start">
-                    <SearchIcon fontSize="small" />
-                  </InputAdornment>
-                ),
-                endAdornment: searchInput ? (
-                  <InputAdornment position="end">
-                    <IconButton size="small" onClick={() => setSearchInput('')} aria-label="Clear search">
-                      <ClearIcon fontSize="small" />
-                    </IconButton>
-                  </InputAdornment>
-                ) : undefined,
-              },
-            }}
-          />
-        </Box>
-
-        {error && (
-          <Alert
-            severity="error"
-            sx={{ m: 2, borderRadius: '10px' }}
-            action={
-              <Button color="inherit" onClick={loadList}>
-                Retry
-              </Button>
+      <CustomDataTable
+        rows={rows}
+        columns={columns}
+        loading={loading}
+        title={`${active.label} · ${active.hint.toLowerCase()}`}
+        countLabel={(n) => `${n} subscription${n === 1 ? '' : 's'}`}
+        banner={
+          error && (
+            <Alert
+              severity="error"
+              sx={{ m: 2, borderRadius: '4px' }}
+              action={
+                <Button color="inherit" onClick={loadList}>
+                  Retry
+                </Button>
+              }
+            >
+              {error}
+            </Alert>
+          )
+        }
+        height="auto"
+        checkboxSelection={false}
+        rowHeight={68}
+        onRowClick={({ row }) => navigate(`/dashboard/orders/${row.order.orderNumber}`, { state: { fromList: true } })}
+        server={{
+          rowCount: pagination?.total ?? 0,
+          paginationModel: { page, pageSize },
+          onPaginationModelChange: onPagination,
+        }}
+        searchValue={searchInput}
+        onSearchChange={setSearchInput}
+        searchPlaceholder="Search name, email, phone, order # or product"
+        emptyState={
+          <EmptyState
+            icon={<AlertsIcon />}
+            title={q ? 'No matches' : 'Nothing here'}
+            description={
+              q
+                ? 'Try a different name, phone or order number.'
+                : 'No delivered subscriptions fall in this window. Plans without a duration (days) are not tracked.'
             }
-          >
-            {error}
-          </Alert>
-        )}
-
-        <DataGrid
-          rows={rows}
-          columns={columns}
-          loading={loading}
-          rowCount={pagination?.total ?? 0}
-          paginationMode="server"
-          paginationModel={{ page, pageSize }}
-          onPaginationModelChange={onPagination}
-          pageSizeOptions={[10, 25, 50, 100]}
-          disableRowSelectionOnClick
-          disableColumnMenu
-          rowHeight={68}
-          autoHeight
-          onRowClick={({ row }) => navigate(`/dashboard/orders/${row.order.orderNumber}`, { state: { fromList: true } })}
-          slots={{
-            noRowsOverlay: () => (
-              <EmptyState
-                icon={<AlertsIcon />}
-                title={q ? 'No matches' : 'Nothing here'}
-                description={
-                  q
-                    ? 'Try a different name, phone or order number.'
-                    : 'No delivered subscriptions fall in this window. Plans without a duration (days) are not tracked.'
-                }
-              />
-            ),
-          }}
-          sx={dataGridSx(theme)}
-        />
-      </SectionCard>
+          />
+        }
+      />
     </Box>
   );
 };

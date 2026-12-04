@@ -108,7 +108,7 @@ export const OrdersTrendChart: React.FC<OrdersTrendChartProps> = ({ series, load
     >
       <Box sx={{ height: 340 }}>
         {loading ? (
-          <Skeleton variant="rounded" height="100%" sx={{ borderRadius: '12px' }} />
+          <Skeleton variant="rounded" height="100%" sx={{ borderRadius: '6px' }} />
         ) : !hasData ? (
           <EmptyState
             icon={<ChartIcon />}
@@ -152,7 +152,7 @@ export const OrdersTrendChart: React.FC<OrdersTrendChartProps> = ({ series, load
                     <Box
                       sx={{
                         p: 1.5,
-                        borderRadius: '10px',
+                        borderRadius: '4px',
                         bgcolor: 'background.paper',
                         border: 1,
                         borderColor: 'divider',

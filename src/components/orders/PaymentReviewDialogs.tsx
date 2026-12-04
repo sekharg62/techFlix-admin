@@ -40,7 +40,7 @@ export const VerifyPaymentDialog: React.FC<VerifyPaymentDialogProps> = ({
           <Row label="Sender number" value={payment.senderNumber} />
           <Row label="Amount" value={formatBDT(payment.amount)} />
           {mismatch && (
-            <Alert severity="warning" sx={{ borderRadius: '10px' }}>
+            <Alert severity="warning" sx={{ borderRadius: '4px' }}>
               Payment amount differs from the order total ({formatBDT(orderTotal)}).
             </Alert>
           )}

@@ -79,7 +79,7 @@ export const PaymentsCard: React.FC<PaymentsCardProps> = ({ order, onVerify, onR
               </Box>
 
               {payment.status === 'REJECTED' && payment.rejectionReason && (
-                <Alert severity="error" sx={{ mt: 2, borderRadius: '10px' }}>
+                <Alert severity="error" sx={{ mt: 2, borderRadius: '4px' }}>
                   Rejected{payment.verifiedBy ? ` by ${payment.verifiedBy.name || payment.verifiedBy.email}` : ''}:{' '}
                   {payment.rejectionReason}
                 </Alert>

@@ -76,7 +76,7 @@ export const StatusBreakdownCard: React.FC<{
                   contentStyle={{
                     background: theme.palette.background.paper,
                     border: `1px solid ${theme.palette.divider}`,
-                    borderRadius: 10,
+                    borderRadius: 4,
                   }}
                   itemStyle={{ color: theme.palette.text.primary }}
                 />
@@ -106,7 +106,7 @@ export const StatusBreakdownCard: React.FC<{
               <ListItemButton
                 key={d.status}
                 onClick={() => navigate(`/dashboard/orders?status=${d.status}&${dateQuery}`)}
-                sx={{ borderRadius: '8px', px: 1 }}
+                sx={{ borderRadius: '4px', px: 1 }}
               >
                 <Box sx={{ width: 10, height: 10, borderRadius: '3px', bgcolor: colors[d.status], mr: 1.5 }} />
                 <Typography variant="body2" sx={{ flexGrow: 1 }}>
@@ -141,7 +141,7 @@ export const PaymentMethodsCard: React.FC<{ methods?: DashboardAnalytics['paymen
   return (
     <SectionCard title="Revenue by method" subtitle="Verified payments" icon={<WalletIcon fontSize="small" />} sx={{ height: '100%' }}>
       {loading ? (
-        [0, 1, 2].map((i) => <Skeleton key={i} variant="rounded" height={44} sx={{ mb: 1.5, borderRadius: '10px' }} />)
+        [0, 1, 2].map((i) => <Skeleton key={i} variant="rounded" height={44} sx={{ mb: 1.5, borderRadius: '4px' }} />)
       ) : (
         <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2.25 }}>
           {all.map((m) => {
@@ -162,9 +162,9 @@ export const PaymentMethodsCard: React.FC<{ methods?: DashboardAnalytics['paymen
                   value={pct}
                   sx={{
                     height: 8,
-                    borderRadius: 4,
+                    borderRadius: '2px',
                     bgcolor: alpha(meta.color, 0.12),
-                    '& .MuiLinearProgress-bar': { bgcolor: meta.color, borderRadius: 4 },
+                    '& .MuiLinearProgress-bar': { bgcolor: meta.color, borderRadius: '2px' },
                   }}
                 />
                 <Typography variant="caption" sx={{ color: 'text.secondary' }}>
@@ -191,7 +191,7 @@ export const TopProductsCard: React.FC<{ products?: DashboardAnalytics['topProdu
   return (
     <SectionCard title="Top products" subtitle="By verified revenue" icon={<TrophyIcon fontSize="small" />} sx={{ height: '100%' }}>
       {loading ? (
-        [0, 1, 2, 3].map((i) => <Skeleton key={i} variant="rounded" height={40} sx={{ mb: 1.5, borderRadius: '10px' }} />)
+        [0, 1, 2, 3].map((i) => <Skeleton key={i} variant="rounded" height={40} sx={{ mb: 1.5, borderRadius: '4px' }} />)
       ) : !products?.length ? (
         <EmptyState compact title="No sales yet" description="Verified orders will rank products here." />
       ) : (
@@ -202,7 +202,7 @@ export const TopProductsCard: React.FC<{ products?: DashboardAnalytics['topProdu
                 sx={{
                   width: 28,
                   height: 28,
-                  borderRadius: '8px',
+                  borderRadius: '4px',
                   display: 'grid',
                   placeItems: 'center',
                   fontWeight: 800,
@@ -230,9 +230,9 @@ export const TopProductsCard: React.FC<{ products?: DashboardAnalytics['topProdu
                     sx={{
                       flexGrow: 1,
                       height: 5,
-                      borderRadius: 3,
+                      borderRadius: '2px',
                       bgcolor: alpha(theme.palette.primary.main, 0.1),
-                      '& .MuiLinearProgress-bar': { borderRadius: 3 },
+                      '& .MuiLinearProgress-bar': { borderRadius: '2px' },
                     }}
                   />
                   <Typography variant="caption" sx={{ color: 'text.secondary', flexShrink: 0 }}>
@@ -267,7 +267,7 @@ export const RecentOrdersCard: React.FC<{ orders?: RecentOrder[]; loading?: bool
       {loading ? (
         <Box sx={{ p: 2 }}>
           {[0, 1, 2, 3, 4].map((i) => (
-            <Skeleton key={i} variant="rounded" height={44} sx={{ mb: 1, borderRadius: '10px' }} />
+            <Skeleton key={i} variant="rounded" height={44} sx={{ mb: 1, borderRadius: '4px' }} />
           ))}
         </Box>
       ) : !orders?.length ? (

@@ -52,13 +52,13 @@ export const UpdateStatusDialog: React.FC<UpdateStatusDialogProps> = ({ open, or
       </Box>
 
       {options.length === 0 ? (
-        <Alert severity="info" sx={{ borderRadius: '10px' }}>
+        <Alert severity="info" sx={{ borderRadius: '4px' }}>
           This order is {ORDER_STATUS_META[order.status].label.toLowerCase()} — no further status changes are possible.
         </Alert>
       ) : (
         <>
           {order.status === 'PENDING' && (
-            <Alert severity="info" sx={{ mb: 2, borderRadius: '10px' }}>
+            <Alert severity="info" sx={{ mb: 2, borderRadius: '4px' }}>
               To move this order to Processing, verify its payment.
             </Alert>
           )}
@@ -84,12 +84,12 @@ export const UpdateStatusDialog: React.FC<UpdateStatusDialogProps> = ({ open, or
           </RadioGroup>
 
           {status === 'DELIVERED' && undelivered > 0 && (
-            <Alert severity="warning" sx={{ mb: 2, borderRadius: '10px' }}>
+            <Alert severity="warning" sx={{ mb: 2, borderRadius: '4px' }}>
               {undelivered} item{undelivered === 1 ? ' is' : 's are'} not delivered yet. Deliver every item first.
             </Alert>
           )}
           {status && WARNINGS[status] && (
-            <Alert severity="warning" sx={{ mb: 2, borderRadius: '10px' }}>
+            <Alert severity="warning" sx={{ mb: 2, borderRadius: '4px' }}>
               {WARNINGS[status]}
             </Alert>
           )}

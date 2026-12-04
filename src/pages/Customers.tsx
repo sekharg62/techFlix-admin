@@ -12,7 +12,6 @@ import {
   Divider,
   Drawer,
   IconButton,
-  InputAdornment,
   Link,
   List,
   ListItemButton,
@@ -22,13 +21,9 @@ import {
   Tooltip,
   Typography,
   CircularProgress,
-  useTheme,
 } from '@mui/material';
-import { DataGrid } from '@mui/x-data-grid';
 import type { GridColDef, GridPaginationModel } from '@mui/x-data-grid';
 import {
-  Search as SearchIcon,
-  Clear as ClearIcon,
   Refresh as RefreshIcon,
   Close as CloseIcon,
   Edit as EditIcon,
@@ -42,16 +37,14 @@ import { customerService } from '../services/orderService';
 import { getErrorMessage } from '../services/apiClient';
 import type { Customer, CustomerDetail, Pagination } from '../types/order';
 import { PageHeader } from '../components/common/PageHeader';
-import { SectionCard } from '../components/common/SectionCard';
 import { EmptyState } from '../components/common/EmptyState';
 import { CopyButton } from '../components/common/CopyButton';
-import { dataGridSx } from '../components/common/dataGridSx';
+import { CustomDataTable } from '../components/common/CustomDataTable';
 import { OrderStatusChip } from '../components/orders/StatusChips';
 import { useDebouncedValue } from '../hooks/useDebouncedValue';
 import { formatBDT, formatDate, fromNow, itemPlanLabel } from '../utils/orderFormat';
 
 export const Customers: React.FC = () => {
-  const theme = useTheme();
   const [params, setParams] = useSearchParams();
   const selectedId = params.get('customer');
 
@@ -176,66 +169,38 @@ export const Customers: React.FC = () => {
         }
       />
 
-      <SectionCard noPadding>
-        <Box sx={{ p: 2, borderBottom: 1, borderColor: 'divider', display: 'flex', alignItems: 'center', gap: 2 }}>
-          <TextField
-            size="small"
-            placeholder="Search name, email or WhatsApp"
-            value={searchInput}
-            onChange={(e) => setSearchInput(e.target.value)}
-            sx={{ flex: '1 1 300px', maxWidth: 420 }}
-            slotProps={{
-              input: {
-                startAdornment: (
-                  <InputAdornment position="start">
-                    <SearchIcon fontSize="small" />
-                  </InputAdornment>
-                ),
-                endAdornment: searchInput ? (
-                  <InputAdornment position="end">
-                    <IconButton size="small" onClick={() => setSearchInput('')} aria-label="Clear search">
-                      <ClearIcon fontSize="small" />
-                    </IconButton>
-                  </InputAdornment>
-                ) : undefined,
-              },
-            }}
+      <CustomDataTable
+        rows={rows}
+        columns={columns}
+        loading={loading}
+        countLabel={(n) => `${n} customer${n === 1 ? '' : 's'}`}
+        banner={
+          error && (
+            <Alert severity="error" sx={{ m: 2, borderRadius: '4px' }}>
+              {error}
+            </Alert>
+          )
+        }
+        height="auto"
+        checkboxSelection={false}
+        rowHeight={64}
+        onRowClick={({ row }) => openCustomer(row.id)}
+        server={{
+          rowCount: pagination?.total ?? 0,
+          paginationModel: paginationModel,
+          onPaginationModelChange: setPaginationModel,
+        }}
+        searchValue={searchInput}
+        onSearchChange={setSearchInput}
+        searchPlaceholder="Search name, email or WhatsApp"
+        emptyState={
+          <EmptyState
+            icon={<PeopleIcon />}
+            title={search ? 'No customers match your search' : 'No customers yet'}
+            description={search ? 'Try another name, email or number.' : 'Customers are created automatically at checkout.'}
           />
-          <Typography variant="body2" sx={{ color: 'text.secondary', ml: 'auto' }}>
-            {pagination ? `${pagination.total} customer${pagination.total === 1 ? '' : 's'}` : ''}
-          </Typography>
-        </Box>
-        {error && (
-          <Alert severity="error" sx={{ m: 2, borderRadius: '10px' }}>
-            {error}
-          </Alert>
-        )}
-        <DataGrid
-          rows={rows}
-          columns={columns}
-          loading={loading}
-          rowCount={pagination?.total ?? 0}
-          paginationMode="server"
-          paginationModel={paginationModel}
-          onPaginationModelChange={setPaginationModel}
-          pageSizeOptions={[10, 25, 50, 100]}
-          disableRowSelectionOnClick
-          disableColumnMenu
-          rowHeight={64}
-          autoHeight
-          onRowClick={({ row }) => openCustomer(row.id)}
-          slots={{
-            noRowsOverlay: () => (
-              <EmptyState
-                icon={<PeopleIcon />}
-                title={search ? 'No customers match your search' : 'No customers yet'}
-                description={search ? 'Try another name, email or number.' : 'Customers are created automatically at checkout.'}
-              />
-            ),
-          }}
-          sx={dataGridSx(theme)}
-        />
-      </SectionCard>
+        }
+      />
 
       <CustomerDrawer
         customerId={selectedId}
@@ -407,7 +372,7 @@ const CustomerDrawer: React.FC<{
 };
 
 const Stat: React.FC<{ label: string; value: string }> = ({ label, value }) => (
-  <Box sx={{ p: 1.75, borderRadius: '12px', border: 1, borderColor: 'divider' }}>
+  <Box sx={{ p: 1.75, borderRadius: '6px', border: 1, borderColor: 'divider' }}>
     <Typography variant="caption" sx={{ color: 'text.secondary' }}>
       {label}
     </Typography>

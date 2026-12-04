@@ -257,7 +257,7 @@ export const Categories: React.FC = () => {
                 bgcolor: alpha(theme.palette.primary.main, 0.15),
                 color: theme.palette.primary.main,
                 fontWeight: 700,
-                borderRadius: '10px',
+                borderRadius: '4px',
                 border: `1px solid ${alpha(theme.palette.primary.main, 0.3)}`,
               }}
             >
@@ -288,7 +288,7 @@ export const Categories: React.FC = () => {
                   sx={{
                     fontSize: '0.82rem',
                     fontWeight: 600,
-                    borderRadius: '8px',
+                    borderRadius: '999px',
                     cursor: 'pointer',
                     backgroundColor: isDarkMode ? alpha('#ffffff', 0.06) : alpha('#000000', 0.05),
                     borderColor: isDarkMode ? alpha('#ffffff', 0.15) : alpha('#000000', 0.15),
@@ -419,7 +419,7 @@ export const Categories: React.FC = () => {
               onClick={fetchCategories}
               disabled={loading}
               sx={{
-                borderRadius: '12px',
+                borderRadius: '6px',
                 border: `1px solid ${isDarkMode ? alpha('#ffffff', 0.15) : alpha('#000000', 0.15)}`,
                 p: 1.2,
                 backgroundColor: isDarkMode ? alpha('#ffffff', 0.03) : alpha('#000000', 0.02),
@@ -438,7 +438,7 @@ export const Categories: React.FC = () => {
               fontWeight: 700,
               px: 3,
               py: 1.2,
-              borderRadius: '12px',
+              borderRadius: '6px',
               boxShadow: `0 8px 20px ${alpha(theme.palette.primary.main, 0.35)}`,
               '&:hover': {
                 boxShadow: `0 10px 24px ${alpha(theme.palette.primary.main, 0.5)}`,
@@ -462,7 +462,7 @@ export const Categories: React.FC = () => {
           elevation={0}
           sx={{
             p: { xs: 1.5, sm: 2.5 },
-            borderRadius: '16px',
+            borderRadius: '6px',
             backgroundColor: isDarkMode ? '#131318' : '#ffffff',
             border: `1px solid ${isDarkMode ? alpha('#ffffff', 0.08) : alpha('#000000', 0.08)}`,
             display: 'flex',
@@ -477,7 +477,7 @@ export const Categories: React.FC = () => {
               color: theme.palette.primary.main,
               width: 48,
               height: 48,
-              borderRadius: '12px',
+              borderRadius: '6px',
             }}
           >
             <LayersIcon />
@@ -496,7 +496,7 @@ export const Categories: React.FC = () => {
           elevation={0}
           sx={{
             p: { xs: 1.5, sm: 2.5 },
-            borderRadius: '16px',
+            borderRadius: '6px',
             backgroundColor: isDarkMode ? '#131318' : '#ffffff',
             border: `1px solid ${isDarkMode ? alpha('#ffffff', 0.08) : alpha('#000000', 0.08)}`,
             display: 'flex',
@@ -511,7 +511,7 @@ export const Categories: React.FC = () => {
               color: theme.palette.success?.main || '#2e7d32',
               width: 48,
               height: 48,
-              borderRadius: '12px',
+              borderRadius: '6px',
             }}
           >
             <TagIcon />
@@ -530,7 +530,7 @@ export const Categories: React.FC = () => {
           elevation={0}
           sx={{
             p: { xs: 1.5, sm: 2.5 },
-            borderRadius: '16px',
+            borderRadius: '6px',
             backgroundColor: isDarkMode ? '#131318' : '#ffffff',
             border: `1px solid ${isDarkMode ? alpha('#ffffff', 0.08) : alpha('#000000', 0.08)}`,
             display: 'flex',
@@ -545,7 +545,7 @@ export const Categories: React.FC = () => {
               color: theme.palette.info?.main || '#0288d1',
               width: 48,
               height: 48,
-              borderRadius: '12px',
+              borderRadius: '6px',
             }}
           >
             <ScheduleIcon />
@@ -580,7 +580,7 @@ export const Categories: React.FC = () => {
         maxWidth="sm"
         slotProps={{ paper: {
           sx: {
-            borderRadius: '20px',
+            borderRadius: '8px',
             backgroundColor: isDarkMode ? '#16161d' : '#ffffff',
             backgroundImage: 'none',
             border: `1px solid ${isDarkMode ? alpha('#ffffff', 0.1) : alpha('#000000', 0.1)}`,
@@ -624,7 +624,7 @@ export const Categories: React.FC = () => {
         <form onSubmit={handleSubmitForm}>
           <DialogContent sx={{ p: { xs: 2, sm: 3 }, display: 'flex', flexDirection: 'column', gap: 2.5 }}>
             {formError && (
-              <Alert severity="error" sx={{ borderRadius: '10px' }}>
+              <Alert severity="error" sx={{ borderRadius: '4px' }}>
                 {formError}
               </Alert>
             )}
@@ -681,7 +681,7 @@ export const Categories: React.FC = () => {
               variant="outlined"
               color="inherit"
               disabled={saving}
-              sx={{ borderRadius: '10px' }}
+              sx={{ borderRadius: '4px' }}
             >
               Cancel
             </Button>
@@ -691,7 +691,7 @@ export const Categories: React.FC = () => {
               color="primary"
               disabled={saving}
               startIcon={saving ? <CircularProgress size={18} color="inherit" /> : undefined}
-              sx={{ borderRadius: '10px', px: 3, fontWeight: 700 }}
+              sx={{ borderRadius: '4px', px: 3, fontWeight: 700 }}
             >
               {saving ? 'Saving...' : editingCategory ? 'Save Changes' : 'Create Category'}
             </Button>
@@ -705,7 +705,7 @@ export const Categories: React.FC = () => {
         onClose={() => !deleting && setDeleteDialogOpen(false)}
         slotProps={{ paper: {
           sx: {
-            borderRadius: '16px',
+            borderRadius: '6px',
             p: 1,
             backgroundColor: isDarkMode ? '#16161d' : '#ffffff',
           },

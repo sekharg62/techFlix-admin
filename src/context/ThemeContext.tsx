@@ -65,10 +65,16 @@ export const CustomThemeProvider: React.FC<{ children: React.ReactNode }> = ({ c
               },
             },
           },
+          // Badges / chips are always full pills
+          MuiChip: {
+            styleOverrides: {
+              root: { borderRadius: '999px' },
+            },
+          },
           MuiPaper: {
             styleOverrides: {
               root: {
-                borderRadius: '12px',
+                borderRadius: '6px',
                 backgroundImage: 'none',
               },
             },

@@ -45,7 +45,7 @@ export const OrderProgressTracker: React.FC<{ order: OrderDetail }> = ({ order }
   return (
     <SectionCard title="Order tracking" icon={<TrackIcon fontSize="small" />}>
       {terminated && (
-        <Alert severity={order.status === 'CANCELLED' ? 'warning' : 'info'} sx={{ mb: 2.5, borderRadius: '10px' }}>
+        <Alert severity={order.status === 'CANCELLED' ? 'warning' : 'info'} sx={{ mb: 2.5, borderRadius: '4px' }}>
           This order was <strong>{order.status === 'CANCELLED' ? 'cancelled' : 'refunded'}</strong>
           {order.status === 'CANCELLED' && order.cancelledAt ? ` on ${formatDateTime(order.cancelledAt)}` : ''}.
           {order.status === 'CANCELLED' && order.paymentStatus === 'PAID'

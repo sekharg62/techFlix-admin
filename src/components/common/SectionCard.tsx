@@ -22,7 +22,7 @@ export const SectionCard: React.FC<SectionCardProps> = ({ title, subtitle, icon,
       elevation={0}
       sx={[
         {
-          borderRadius: '16px',
+          borderRadius: '6px',
           overflow: 'hidden',
           backgroundColor: isDark ? '#121216' : '#ffffff',
           border: `1px solid ${isDark ? alpha('#ffffff', 0.08) : alpha('#000000', 0.08)}`,

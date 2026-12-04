@@ -291,7 +291,7 @@ export const HeroSlides: React.FC = () => {
               sx={{
                 width: 220,
                 height: 56,
-                borderRadius: '10px',
+                borderRadius: '4px',
                 overflow: 'hidden',
                 border: `1px solid ${isDarkMode ? alpha('#ffffff', 0.15) : alpha('#000000', 0.15)}`,
                 backgroundColor: isDarkMode ? '#1a1a20' : '#f0f0f5',
@@ -386,7 +386,7 @@ export const HeroSlides: React.FC = () => {
               onClick={fetchSlides}
               disabled={loading}
               sx={{
-                borderRadius: '12px',
+                borderRadius: '6px',
                 border: `1px solid ${isDarkMode ? alpha('#ffffff', 0.15) : alpha('#000000', 0.15)}`,
                 p: 1.2,
               }}
@@ -404,7 +404,7 @@ export const HeroSlides: React.FC = () => {
               fontWeight: 700,
               px: 3,
               py: 1.2,
-              borderRadius: '12px',
+              borderRadius: '6px',
               boxShadow: `0 8px 20px ${alpha(theme.palette.primary.main, 0.35)}`,
               '&:hover': {
                 boxShadow: `0 10px 24px ${alpha(theme.palette.primary.main, 0.5)}`,
@@ -435,7 +435,7 @@ export const HeroSlides: React.FC = () => {
         maxWidth="sm"
         slotProps={{ paper: {
           sx: {
-            borderRadius: '20px',
+            borderRadius: '8px',
             backgroundColor: isDarkMode ? '#16161d' : '#ffffff',
             backgroundImage: 'none',
             border: `1px solid ${isDarkMode ? alpha('#ffffff', 0.1) : alpha('#000000', 0.1)}`,
@@ -479,7 +479,7 @@ export const HeroSlides: React.FC = () => {
         <form onSubmit={handleSubmitForm}>
           <DialogContent sx={{ p: { xs: 2, sm: 3 }, display: 'flex', flexDirection: 'column', gap: 2.5 }}>
             {formError && (
-              <Alert severity="error" sx={{ borderRadius: '10px' }}>
+              <Alert severity="error" sx={{ borderRadius: '4px' }}>
                 {formError}
               </Alert>
             )}
@@ -503,7 +503,7 @@ export const HeroSlides: React.FC = () => {
                 flexDirection: 'column',
                 gap: 1.5,
                 p: 2,
-                borderRadius: '14px',
+                borderRadius: '6px',
                 backgroundColor: isDarkMode ? alpha('#ffffff', 0.03) : alpha('#000000', 0.02),
                 border: `1px dashed ${isDarkMode ? alpha('#ffffff', 0.18) : alpha('#000000', 0.18)}`,
               }}
@@ -516,7 +516,7 @@ export const HeroSlides: React.FC = () => {
                 sx={{
                   width: '100%',
                   height: 180,
-                  borderRadius: '12px',
+                  borderRadius: '6px',
                   overflow: 'hidden',
                   backgroundColor: isDarkMode ? '#111116' : '#eef0f5',
                   display: 'flex',
@@ -588,7 +588,7 @@ export const HeroSlides: React.FC = () => {
                 <LinearProgress
                   variant={uploadProgress > 0 ? 'determinate' : 'indeterminate'}
                   value={uploadProgress}
-                  sx={{ borderRadius: 4, height: 6 }}
+                  sx={{ borderRadius: '2px', height: 6 }}
                 />
               )}
 
@@ -616,7 +616,7 @@ export const HeroSlides: React.FC = () => {
               variant="outlined"
               color="inherit"
               disabled={saving || uploadingImage}
-              sx={{ borderRadius: '10px' }}
+              sx={{ borderRadius: '4px' }}
             >
               Cancel
             </Button>
@@ -626,7 +626,7 @@ export const HeroSlides: React.FC = () => {
               color="primary"
               disabled={saving || uploadingImage}
               startIcon={saving ? <CircularProgress size={18} color="inherit" /> : undefined}
-              sx={{ borderRadius: '10px', px: 3, fontWeight: 700 }}
+              sx={{ borderRadius: '4px', px: 3, fontWeight: 700 }}
             >
               {saving ? 'Saving...' : editingSlide ? 'Save Changes' : 'Create Slide'}
             </Button>
@@ -640,7 +640,7 @@ export const HeroSlides: React.FC = () => {
         onClose={() => !deleting && setDeleteDialogOpen(false)}
         slotProps={{ paper: {
           sx: {
-            borderRadius: '16px',
+            borderRadius: '6px',
             p: 1,
             backgroundColor: isDarkMode ? '#16161d' : '#ffffff',
           },

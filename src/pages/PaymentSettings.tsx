@@ -52,7 +52,7 @@ export const PaymentSettings: React.FC = () => {
         subtitle="Receiving accounts shown to customers at checkout. Inactive or empty methods are hidden."
       />
       {error && (
-        <Alert severity="error" sx={{ mb: 3, borderRadius: '12px' }}>
+        <Alert severity="error" sx={{ mb: 3, borderRadius: '6px' }}>
           {error}
         </Alert>
       )}
@@ -60,7 +60,7 @@ export const PaymentSettings: React.FC = () => {
         {METHODS.map((method) => (
           <Grid key={method} size={{ xs: 12, md: 6, lg: 4 }}>
             {configs === null ? (
-              <Skeleton variant="rounded" height={360} sx={{ borderRadius: '16px' }} />
+              <Skeleton variant="rounded" height={360} sx={{ borderRadius: '6px' }} />
             ) : (
               <MethodCard
                 method={method}
