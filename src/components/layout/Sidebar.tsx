@@ -26,6 +26,7 @@ import {
   Category as CategoryIcon,
   Web as WebIcon,
   NotificationsActive as AlertsIcon,
+  Insights as InsightsIcon,
 } from '@mui/icons-material';
 import { Link, useLocation } from 'react-router-dom';
 import { useUser } from '../../context/UserContext';
@@ -43,6 +44,7 @@ interface SidebarProps {
 
 const menuItems = [
   { text: 'Dashboard', icon: <DashboardIcon />, path: '/dashboard' },
+  { text: 'Insights', icon: <InsightsIcon />, path: '/dashboard/insights' },
   { text: 'Products', icon: <InventoryIcon />, path: '/dashboard/products' },
   { text: 'Categories', icon: <CategoryIcon />, path: '/dashboard/categories' },
   { text: 'Orders', icon: <ShoppingCartIcon />, path: '/dashboard/orders' },

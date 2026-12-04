@@ -85,7 +85,7 @@ export const paymentService = {
 };
 
 export const customerService = {
-  list: async (params?: { page?: number; limit?: number; search?: string; sortOrder?: 'asc' | 'desc' }) => {
+  list: async (params?: { page?: number; limit?: number; search?: string; segment?: string; sortOrder?: 'asc' | 'desc' }) => {
     const res = await apiClient.get<{ success: boolean; data: Customer[]; pagination: Pagination }>('/customers', {
       params: clean(params),
     });

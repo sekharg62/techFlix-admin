@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import {
   Alert,
+  Chip,
   Avatar,
   Box,
   Button,
@@ -44,9 +45,19 @@ import { OrderStatusChip } from '../components/orders/StatusChips';
 import { useDebouncedValue } from '../hooks/useDebouncedValue';
 import { formatBDT, formatDate, fromNow, itemPlanLabel } from '../utils/orderFormat';
 
+/** Customer groups from the Insights page (?segment=…). */
+const SEGMENT_LABELS: Record<string, string> = {
+  one_time: 'One-time buyers',
+  repeat: 'Repeat buyers',
+  loyal: 'Loyal',
+  top_spenders: 'Top spenders',
+  at_risk: 'At risk',
+};
+
 export const Customers: React.FC = () => {
   const [params, setParams] = useSearchParams();
   const selectedId = params.get('customer');
+  const segment = params.get('segment') || '';
 
   const [searchInput, setSearchInput] = useState('');
   const search = useDebouncedValue(searchInput.trim(), 400);
@@ -65,6 +76,7 @@ export const Customers: React.FC = () => {
         page: paginationModel.page + 1,
         limit: paginationModel.pageSize,
         search: search || undefined,
+        segment: segment || undefined,
       });
       setRows(res.data);
       setPagination(res.pagination);
@@ -73,7 +85,7 @@ export const Customers: React.FC = () => {
     } finally {
       setLoading(false);
     }
-  }, [paginationModel, search]);
+  }, [paginationModel, search, segment]);
 
   useEffect(() => {
     load();
@@ -81,7 +93,17 @@ export const Customers: React.FC = () => {
 
   useEffect(() => {
     setPaginationModel((m) => ({ ...m, page: 0 }));
-  }, [search]);
+  }, [search, segment]);
+
+  const clearSegment = () =>
+    setParams(
+      (prev) => {
+        const next = new URLSearchParams(prev);
+        next.delete('segment');
+        return next;
+      },
+      { replace: true }
+    );
 
   const openCustomer = (id: string | null) =>
     setParams(
@@ -174,6 +196,17 @@ export const Customers: React.FC = () => {
         columns={columns}
         loading={loading}
         countLabel={(n) => `${n} customer${n === 1 ? '' : 's'}`}
+        filters={
+          segment ? (
+            <Chip
+              color="primary"
+              variant="outlined"
+              label={`Group: ${SEGMENT_LABELS[segment] ?? segment}`}
+              onDelete={clearSegment}
+              sx={{ fontWeight: 700, height: 36 }}
+            />
+          ) : undefined
+        }
         banner={
           error && (
             <Alert severity="error" sx={{ m: 2, borderRadius: '4px' }}>

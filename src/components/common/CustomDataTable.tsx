@@ -357,6 +357,7 @@ export const CustomDataTable: React.FC<CustomDataTableProps> = ({
           rows={rows}
           columns={columns}
           loading={loading}
+          columnHeaderHeight={52}
           showColumnVerticalBorder
           showCellVerticalBorder
           rowHeight={rowHeight}
@@ -390,7 +391,6 @@ export const CustomDataTable: React.FC<CustomDataTableProps> = ({
             '& .MuiDataGrid-cell': {
               display: 'flex !important',
               alignItems: 'center !important',
-              borderBottom: `1px solid ${gridLine}`,
               fontSize: '0.95rem',
               color: 'text.primary',
               '&:focus, &:focus-within': {
@@ -400,10 +400,9 @@ export const CustomDataTable: React.FC<CustomDataTableProps> = ({
             // Header: own background so it reads as a header; stays fixed while rows scroll
             '& .MuiDataGrid-columnHeaders, & .MuiDataGrid-columnHeader, & .MuiDataGrid-filler, & .MuiDataGrid-scrollbarFiller--header':
               { backgroundColor: `${headerBg} !important` },
-            '& .MuiDataGrid-columnHeaders': {
-              borderBottom: `2px solid ${isDarkMode ? alpha('#ffffff', 0.14) : alpha('#000000', 0.14)}`,
-              minHeight: '52px !important',
-              maxHeight: '52px !important',
+            // Stronger line under the header (drawn on the header cells, which the grid already sizes for)
+            '& .MuiDataGrid-columnHeader, & .MuiDataGrid-filler--header, & .MuiDataGrid-columnHeaders .MuiDataGrid-filler': {
+              borderBottomColor: `${isDarkMode ? alpha('#ffffff', 0.2) : alpha('#000000', 0.18)} !important`,
             },
             '& .MuiDataGrid-columnHeaderTitle': {
               fontWeight: 700,
